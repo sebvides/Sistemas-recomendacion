@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Sector 1: Belleza & Cosméticos (Atelier editorial en ciruela, porcelana rosada y espresso) */
+:root,
+[data-sector="belleza"] {
+  --s-canvas: #FBF8F7;
+  --s-surface: #FFFFFF;
+  --s-muted: #F5EFEA;
+  --s-muted-hover: #EDE4DC;
+  --s-border: #E9DEDA;
+  --s-border-soft: #F1E8E4;
+  --s-ink: #26181B;
+  --s-ink-body: #4C3A3E;
+  --s-ink-muted: #6A565A;
+  --s-ink-subtle: #8C767B;
+  --s-accent: #831843;
+  --s-accent-dark: #661133;
+  --s-accent-soft: rgba(131, 24, 67, 0.08);
+  --s-accent-tint: rgba(131, 24, 67, 0.045);
+  --s-lift: #BE185D;
+  --s-lift-soft: rgba(190, 24, 93, 0.06);
+  --s-warn: #B45309;
+  --s-display-font: "Fraunces", Georgia, serif;
+}
+
+/* Sector 2: Gastronomía / Bistró & Pastelería (Lino cálido, verde albahaca y vino tinto) */
+[data-sector="gastronomia"] {
+  --s-canvas: #FAF8F2;
+  --s-surface: #FFFFFF;
+  --s-muted: #F3EFE4;
+  --s-muted-hover: #E9E3D2;
+  --s-border: #E4DEC9;
+  --s-border-soft: #EFEADA;
+  --s-ink: #231B14;
+  --s-ink-body: #4A3E33;
+  --s-ink-muted: #65594D;
+  --s-ink-subtle: #887A6C;
+  --s-accent: #2E6F40;
+  --s-accent-dark: #225430;
+  --s-accent-soft: rgba(46, 111, 64, 0.09);
+  --s-accent-tint: rgba(46, 111, 64, 0.045);
+  --s-lift: #9F1239;
+  --s-lift-soft: rgba(159, 18, 57, 0.06);
+  --s-warn: #B45309;
+  --s-display-font: "Fraunces", Georgia, serif;
+}
+
+/* Sector 3: Supermercado / Taller PDF (Salvia limpio, azul petróleo y naranja cítrico) */
+[data-sector="supermercado"] {
+  --s-canvas: #F5F8F7;
+  --s-surface: #FFFFFF;
+  --s-muted: #EBF0EE;
+  --s-muted-hover: #DFE7E4;
+  --s-border: #D8E1DD;
+  --s-border-soft: #E6ECE9;
+  --s-ink: #15221E;
+  --s-ink-body: #32443F;
+  --s-ink-muted: #4F635D;
+  --s-ink-subtle: #6E827C;
+  --s-accent: #0F5257;
+  --s-accent-dark: #0A3B3F;
+  --s-accent-soft: rgba(15, 82, 87, 0.09);
+  --s-accent-tint: rgba(15, 82, 87, 0.045);
+  --s-lift: #C2410C;
+  --s-lift-soft: rgba(194, 65, 12, 0.06);
+  --s-warn: #A16207;
+  --s-display-font: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--s-canvas);
+    color: var(--s-ink);
+  }
+
+  body {
+    background-color: var(--s-canvas);
+    color: var(--s-ink);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--s-display-font);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom range slider synced with active sector accent */
+input[type="range"].menu-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--s-border);
+  outline: none;
+}
+
+input[type="range"].menu-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--s-accent);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].menu-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].menu-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--s-accent);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+/* Subtle horizontal scrollbar for dense binary tables and step strip */
+.thin-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: var(--s-muted);
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--s-border);
+  border-radius: 4px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--s-ink-subtle);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

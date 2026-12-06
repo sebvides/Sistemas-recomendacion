@@ -1,0 +1,8 @@
+{
+  "name": "Carta de Belleza",
+  "description": "Plataforma de analítica de canasta de mercado, reglas de asociación Apriori y regresión logística para el sector de belleza con estética de menú gastronómico.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
